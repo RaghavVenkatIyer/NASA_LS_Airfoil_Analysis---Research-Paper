@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  25 JUL 2026 17:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  25 JUL 2026 17:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -590,46 +590,57 @@ Package pdftex.def Info: 13.png  used on input line 366.
 <14.png, id=198, 1284.8pt x 903.375pt>
 File: 14.png Graphic file (type png)
 <use 14.png>
-Package pdftex.def Info: 14.png  used on input line 405.
-(pdftex.def)             Requested size: 251.80707pt x 177.04651pt.
+Package pdftex.def Info: 14.png  used on input line 424.
+(pdftex.def)             Requested size: 241.73262pt x 169.96133pt.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 405.
+(caption)                particular \caption on input line 424.
 See the caption package documentation for explanation.
 
 <15.png, id=201, 1284.8pt x 903.375pt>
 File: 15.png Graphic file (type png)
 <use 15.png>
-Package pdftex.def Info: 15.png  used on input line 409.
-(pdftex.def)             Requested size: 243.27115pt x 171.03651pt.
+Package pdftex.def Info: 15.png  used on input line 424.
+(pdftex.def)             Requested size: 241.73262pt x 169.96133pt.
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 424.
+See the caption package documentation for explanation.
+
 <16.png, id=202, 1284.8pt x 903.375pt>
 File: 16.png Graphic file (type png)
 <use 16.png>
-Package pdftex.def Info: 16.png  used on input line 416.
-(pdftex.def)             Requested size: 243.27115pt x 171.03651pt.
+Package pdftex.def Info: 16.png  used on input line 424.
+(pdftex.def)             Requested size: 241.73262pt x 169.96133pt.
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 424.
+See the caption package documentation for explanation.
+
 [12
+
 
  <./14.png (PNG copy)> <./15.png (PNG copy)> <./16.png (PNG copy)>]
 <17.png, id=211, 1284.8pt x 903.375pt>
 File: 17.png Graphic file (type png)
 <use 17.png>
-Package pdftex.def Info: 17.png  used on input line 441.
+Package pdftex.def Info: 17.png  used on input line 446.
 (pdftex.def)             Requested size: 241.73262pt x 169.96133pt.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 441.
+(caption)                particular \caption on input line 446.
 See the caption package documentation for explanation.
 
 <18.png, id=212, 1284.8pt x 903.375pt>
 File: 18.png Graphic file (type png)
 <use 18.png>
-Package pdftex.def Info: 18.png  used on input line 441.
+Package pdftex.def Info: 18.png  used on input line 446.
 (pdftex.def)             Requested size: 241.73262pt x 169.96133pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 441.
+(caption)                particular \caption on input line 446.
 See the caption package documentation for explanation.
 
 
@@ -638,152 +649,89 @@ Overfull \vbox (1.2474pt too high) has occurred while \output is active []
 
 [13
 
-
  <./17.png (PNG copy)> <./18.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 451--452
+Underfull \hbox (badness 10000) in paragraph at lines 456--457
 []\T1/ptm/m/n/10 NASA, ``19800012809.pdf,'' ac-cessed July 13,
  []
 
 
-Underfull \hbox (badness 3417) in paragraph at lines 451--452
+Underfull \hbox (badness 3417) in paragraph at lines 456--457
 \T1/ptm/m/n/10 2026. [On-line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / nt
 rs . nasa .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 451--452
+Underfull \hbox (badness 10000) in paragraph at lines 456--457
 \T1/cmtt/m/n/10 gov / api / citations / 19800012809 / downloads /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 453--454
+Underfull \hbox (badness 10000) in paragraph at lines 458--459
 []\T1/ptm/m/n/10 NASA Sci-ence, ``In-ge-nu-ity Mars He-li-copter
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 453--454
+Underfull \hbox (badness 10000) in paragraph at lines 458--459
 \T1/ptm/m/n/10 - NASA Sci-ence,'' April 8, 2024. [On-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 453--454
+Underfull \hbox (badness 10000) in paragraph at lines 458--459
 \T1/ptm/m/n/10 line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / science . na
 sa .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 453--454
+Underfull \hbox (badness 10000) in paragraph at lines 458--459
 \T1/cmtt/m/n/10 gov / mission / mars-[]2020-[]perseverance /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--456
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
 \T1/ptm/m/n/10 ac-cessed July 13, 2026. [On-line]. Avail-able:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 455--456
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
 [][]$\T1/cmtt/m/n/10 https : / / www . sciencedirect . com / topics /
  []
 
 
-Underfull \hbox (badness 1394) in paragraph at lines 457--458
+Underfull \hbox (badness 1394) in paragraph at lines 462--463
 []\T1/ptm/m/n/10 J. G. Leish-man, \T1/ptm/m/it/10 Air-foil Shapes\T1/ptm/m/n/10
  , Jan-uary 1, 2023.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 458--459
+Underfull \hbox (badness 10000) in paragraph at lines 463--464
 \T1/cmtt/m/n/10 / / www . grc . nasa . gov / www / k-[]12 / VirtualAero /
  []
 
 
-Underfull \hbox (badness 3343) in paragraph at lines 461--462
+Underfull \hbox (badness 3343) in paragraph at lines 466--467
 \T1/ptm/m/n/10 Types, & Facts,'' ac-cessed July 13, 2026. [On-
  []
 
 
-Underfull \hbox (badness 2293) in paragraph at lines 461--462
+Underfull \hbox (badness 2293) in paragraph at lines 466--467
 \T1/ptm/m/n/10 line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / www . britan
 nica . com /
  []
 
 
-Underfull \hbox (badness 1694) in paragraph at lines 462--463
+Underfull \hbox (badness 1694) in paragraph at lines 467--468
 []\T1/ptm/m/n/10 E. W. Weis-stein, ``Navier-Stokes Equa-tions,'' Wol-
  []
 
 
-Underfull \hbox (badness 6445) in paragraph at lines 462--463
+Underfull \hbox (badness 6445) in paragraph at lines 467--468
 \T1/ptm/m/n/10 line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / mathworld . 
 wolfram .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 463--464
+Underfull \hbox (badness 10000) in paragraph at lines 468--469
 []\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Navier-Stokes
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 463--464
-\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . grc . nasa . gov / 
-www / k-[]12 /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 464--465
-\T1/cmtt/m/n/10 / / www . grc . nasa . gov / www / k-[]12 / VirtualAero /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 465--466
-\T1/cmtt/m/n/10 / / www . grc . nasa . gov / www / k-[]12 / VirtualAero /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 466--467
-[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Lift to
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 466--467
-\T1/ptm/m/n/10 Drag Ra-tio,'' ac-cessed July 13, 2026. [On-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 466--467
-\T1/ptm/m/n/10 line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / www1 . grc .
- nasa .
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 466--467
-\T1/cmtt/m/n/10 gov / beginners-[]guide-[]to-[]aeronautics /
- []
-
-
-Underfull \hbox (badness 4036) in paragraph at lines 467--468
-[]\T1/ptm/m/n/10 Flight Me-chan-ics for Pi-lots, ``Pitch-ing Mo-ment,''
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 467--468
-\T1/cmtt/m/n/10 agodemar . github . io / FlightMechanics4Pilots /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 467--468
-\T1/cmtt/m/n/10 FlightMechanics4Pilots / mypages /
- []
-
-
-Underfull \hbox (badness 4024) in paragraph at lines 468--469
-[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Reynolds Num-
- []
-
-
-Underfull \hbox (badness 7116) in paragraph at lines 468--469
-\T1/ptm/m/n/10 ber,'' ac-cessed July 13, 2026. [On-line]. Avail-
  []
 
 
@@ -793,102 +741,164 @@ www / k-[]12 /
  []
 
 
-Underfull \hbox (badness 4024) in paragraph at lines 469--470
-[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Reynolds Num-
- []
-
-
-Underfull \hbox (badness 7116) in paragraph at lines 469--470
-\T1/ptm/m/n/10 ber,'' ac-cessed July 13, 2026. [On-line]. Avail-
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 469--470
-\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . grc . nasa . gov / 
-www / k-[]12 /
+\T1/cmtt/m/n/10 / / www . grc . nasa . gov / www / k-[]12 / VirtualAero /
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 470--471
-[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Mach Num-
- []
-
-
-Underfull \hbox (badness 7116) in paragraph at lines 470--471
-\T1/ptm/m/n/10 ber,'' ac-cessed July 13, 2026. [On-line]. Avail-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 470--471
-\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . grc . nasa . gov / 
-www / k-[]12 /
- []
-
-
-Underfull \hbox (badness 2401) in paragraph at lines 471--472
-\T1/ptm/m/n/10 [On-line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / www . bi
-gfoil . com /
+\T1/cmtt/m/n/10 / / www . grc . nasa . gov / www / k-[]12 / VirtualAero /
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 471--472
-\T1/cmtt/m/n/10 46bc5dd8-[]d9b2-[]4eb5-[]829c-[]9b8a95f7bac4 _
+[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Lift to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--472
+\T1/ptm/m/n/10 Drag Ra-tio,'' ac-cessed July 13, 2026. [On-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--472
+\T1/ptm/m/n/10 line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / www1 . grc .
+ nasa .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--472
+\T1/cmtt/m/n/10 gov / beginners-[]guide-[]to-[]aeronautics /
+ []
+
+
+Underfull \hbox (badness 4036) in paragraph at lines 472--473
+[]\T1/ptm/m/n/10 Flight Me-chan-ics for Pi-lots, ``Pitch-ing Mo-ment,''
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 472--473
-[]\T1/ptm/m/n/10 BigFoil.com, ``LS(1)-0417 (GA(W)-1),'' ac-
+\T1/cmtt/m/n/10 agodemar . github . io / FlightMechanics4Pilots /
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 472--473
-\T1/ptm/m/n/10 cessed July 14, 2026. [On-line]. Avail-
+\T1/cmtt/m/n/10 FlightMechanics4Pilots / mypages /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 472--473
-\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . bigfoil . com /
+Underfull \hbox (badness 4024) in paragraph at lines 473--474
+[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Reynolds Num-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 472--473
-\T1/cmtt/m/n/10 877a3139-[]62ae-[]4b06-[]9751-[]f85c25638d33 _
+Underfull \hbox (badness 7116) in paragraph at lines 473--474
+\T1/ptm/m/n/10 ber,'' ac-cessed July 13, 2026. [On-line]. Avail-
  []
 
 
-Underfull \hbox (badness 2401) in paragraph at lines 473--474
+Underfull \hbox (badness 10000) in paragraph at lines 473--474
+\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . grc . nasa . gov / 
+www / k-[]12 /
+ []
+
+
+Underfull \hbox (badness 4024) in paragraph at lines 474--475
+[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Reynolds Num-
+ []
+
+
+Underfull \hbox (badness 7116) in paragraph at lines 474--475
+\T1/ptm/m/n/10 ber,'' ac-cessed July 13, 2026. [On-line]. Avail-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 474--475
+\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . grc . nasa . gov / 
+www / k-[]12 /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 475--476
+[]\T1/ptm/m/n/10 NASA Glenn Re-search Cen-ter, ``Mach Num-
+ []
+
+
+Underfull \hbox (badness 7116) in paragraph at lines 475--476
+\T1/ptm/m/n/10 ber,'' ac-cessed July 13, 2026. [On-line]. Avail-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 475--476
+\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . grc . nasa . gov / 
+www / k-[]12 /
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 476--477
 \T1/ptm/m/n/10 [On-line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / www . bi
 gfoil . com /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 473--474
+Underfull \hbox (badness 10000) in paragraph at lines 476--477
+\T1/cmtt/m/n/10 46bc5dd8-[]d9b2-[]4eb5-[]829c-[]9b8a95f7bac4 _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--478
+[]\T1/ptm/m/n/10 BigFoil.com, ``LS(1)-0417 (GA(W)-1),'' ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--478
+\T1/ptm/m/n/10 cessed July 14, 2026. [On-line]. Avail-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--478
+\T1/ptm/m/n/10 able: [][]$\T1/cmtt/m/n/10 https : / / www . bigfoil . com /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--478
+\T1/cmtt/m/n/10 877a3139-[]62ae-[]4b06-[]9751-[]f85c25638d33 _
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 478--479
+\T1/ptm/m/n/10 [On-line]. Avail-able: [][]$\T1/cmtt/m/n/10 https : / / www . bi
+gfoil . com /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 478--479
 \T1/cmtt/m/n/10 6c16eed0-[]b76a-[]4955-[]b21b-[]5e5fe724ed5f _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 475--476
+Underfull \hbox (badness 10000) in paragraph at lines 480--481
 []\T1/ptm/m/n/10 SimScale, ``Sim-Scale Doc-u-men-ta-tion,'' ac-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 475--476
+Underfull \hbox (badness 10000) in paragraph at lines 480--481
 \T1/ptm/m/n/10 cessed July 14, 2026. [On-line]. Avail-able:
  []
 
 
-Overfull \hbox (121.68567pt too wide) in paragraph at lines 478--479
+Overfull \hbox (121.68567pt too wide) in paragraph at lines 483--484
 []\T1/ptm/m/n/10 R. V. Iyer, \T1/cmtt/m/n/10 RaghavVenkatIyer/NASA_LS_Airfoil_A
 nalysis---Research-Paper\T1/ptm/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 478--479
+Underfull \hbox (badness 10000) in paragraph at lines 483--484
 \T1/ptm/m/n/10 Python, July 14, 2026. [On-line]. Avail-able:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 478--479
+Underfull \hbox (badness 10000) in paragraph at lines 483--484
 [][]$\T1/cmtt/m/n/10 https : / / github . com / RaghavVenkatIyer / NASA _
  []
 
@@ -909,12 +919,12 @@ Package rerunfilecheck Info: File `manuscript_final.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  12604 strings out of 467525
- 194710 string characters out of 5418982
- 645567 words of memory out of 5000000
+ 194694 string characters out of 5418982
+ 645551 words of memory out of 5000000
  41260 multiletter control sequences out of 15000+600000
  673534 words of font info for 100 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,3225b,500s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,3225b,503s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 ></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb>
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></
@@ -926,7 +936,7 @@ xmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/f
 onts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on manuscript_final.pdf (14 pages, 6689086 bytes).
+Output written on manuscript_final.pdf (14 pages, 6689090 bytes).
 PDF statistics:
  357 PDF objects out of 1000 (max. 8388607)
  293 compressed objects within 3 object streams
