@@ -1,0 +1,585 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../figures/}} % figures/ locally, ../figures/ inside the repository's paper/ folder
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xurl} % allow long URLs to break across lines
+\usepackage{array}
+\usepackage{mathptmx} % Times-based text and math font, per journal typography guidance
+\usepackage{placeins} % \FloatBarrier keeps figures from drifting away from their section
+\usepackage{balance} % \balance evens out the two columns on the final page of a block
+
+% Relax float placement so multiple figures can pack onto a page instead of
+% overflowing to sparsely-filled dedicated float pages
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.05}
+\setcounter{topnumber}{6}
+\setcounter{dbltopnumber}{6}
+\setcounter{totalnumber}{8}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% Layout: two columns, 8.6 cm each, matching the IET Journal of Engineering template
+\geometry{
+    a4paper,
+    top=2cm,
+    bottom=2cm,
+    left=1.65cm,
+    right=1.65cm,
+    columnsep=0.6cm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=black,
+    pdftitle={Aerodynamic Performance of NASA LS Airfoils for Fixed-Wing UAV Applications in the Martian atmosphere},
+    pdfauthor={Raghav Venkat Iyer}
+}
+
+% Section heading formatting per template: level 1 bold, level 2 italic, level 3 italic run-in
+\titleformat{\section}{\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\itshape}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\itshape}{\thesubsubsection}{1em}{}[:]
+\titlespacing*{\section}{0pt}{1em}{0.6em}
+
+% Figure captions below in 10pt italic; table captions above, per template
+\usepackage[labelfont={bf},font={small,it},labelsep=colon]{caption}
+\captionsetup[table]{font={small,rm},labelfont={bf,rm},labelsep=colon}
+
+\renewcommand{\arraystretch}{1.3}
+\raggedbottom % keep content flush at the top of a page/column instead of stretching to fill it
+
+\begin{document}
+
+\twocolumn[
+  \begin{@twocolumnfalse}
+
+  \begin{center}
+  {\LARGE\bfseries Aerodynamic Performance of NASA LS Airfoils for Fixed-Wing UAV Applications in the Martian atmosphere}\par
+  \vspace{1em}
+  {\large Raghav Venkat Iyer}\par
+  \textit{Independent Researcher}\par
+  Corresponding author: \href{mailto:raghavvenkatiyer@gmail.com}{raghavvenkatiyer@gmail.com}\par
+  \end{center}
+
+  \vspace{1.5em}
+
+  \noindent\textbf{Independent variables:} Airfoil thickness-to-chord ratio (\%), angle of attack, $\alpha$ ($^\circ$)\\
+  \textbf{Dependent variable:} Lift-to-drag ratio, $C_L/C_D$ (measure of aerodynamic efficiency)\\
+  \textbf{Research question:} How does the thickness-to-chord ratio of a NASA LS(1) (Low-Speed) airfoil affect its aerodynamic efficiency (lift-to-drag ratio) in Martian atmospheric conditions for a low-speed, fixed-wing UAV under varying angles of attack?
+
+  \vspace{0.8em}
+  \noindent\textbf{Controlled variables:} Airspeed, Reynolds number, air density, chord length, dynamic viscosity, Mach number, airfoil family (NASA LS(1) series).
+
+  \vspace{0.8em}
+  \noindent\textbf{Abstract}\\
+  This research paper begins a critical investigation into the aerodynamic efficiency of the NASA LS airfoil series in the Martian atmosphere. This research is critical given the need to deploy aircraft to study other planets (especially Mars). NASA has already operated active missions on Mars, including the first powered flight on another planet with the Ingenuity helicopter, and organisations such as SpaceX are planning future missions to the planet, making aircraft flight in its low-density atmosphere an increasingly relevant problem. However, even despite the growing interest in Martian habitation and scientific study, there is no significant research that has been done to analyze the current airfoils that we have on the Martian atmosphere. This is what this research paper intends to tackle. Airfoil geometry plays a critical role in determining the aerodynamic efficiency of fixed-wing unmanned aerial vehicles (UAVs), yet comparatively few studies have investigated this NASA LS airfoil family for Martian flight. This study examines the effect of airfoil thickness ratio on aerodynamic performance by analysing three NASA LS(1) airfoils: LS(1)-0413, LS(1)-0417, and LS(1)-0421. Aerodynamic characteristics are evaluated under representative Martian atmospheric conditions using XFLR5 for two-dimensional aerodynamic analysis, while computational fluid dynamics (CFD) simulations performed separately in SimScale provide qualitative visualisation of the airflow around each airfoil. The lift coefficient ($C_L$), drag coefficient ($C_D$), and lift-to-drag ratio ($C_L/C_D$) are analysed over a range of angles of attack, while velocity contours are used to examine the flow behaviour around each airfoil.
+
+  \vspace{0.8em}
+  \noindent\textbf{Summarized research findings :}\\
+  The NASA LS(1)-0413 airfoil achieved the highest aerodynamic efficiency with a maximum lift-to-drag ratio of 49.99 at an angle of attack of 5$^\circ$, compared with 39.94 for LS(1)-0417 and 29.69 for LS(1)-0421. The SimScale CFD simulations, performed separately at an angle of attack of 0$^\circ$ for qualitative visualisation of the flow field, showed smooth attached flow and coherent wake development for all three configurations. These findings indicate that, under the simulated Martian conditions, peak aerodynamic efficiency decreases as airfoil thickness increases, with the thinnest airfoil providing the most favourable balance between lift generation and drag reduction, offering useful guidance for the aerodynamic optimisation of future electrically powered fixed-wing UAVs intended for planetary exploration.
+
+  \vspace{1em}
+  \end{@twocolumnfalse}
+]
+
+\section{Introduction}
+
+Airfoils are fundamental aerodynamic profiles that determine the lift, drag, stability, and overall aerodynamic efficiency of fixed-wing aircraft across a wide range of flight conditions. This research paper considers the NASA LS(1) (Low-Speed) airfoil series\cite{ref1}, specifically the NASA LS(1)-0413, NASA LS(1)-0417, and NASA LS(1)-0421 airfoils, with thickness-to-chord ratios of 13\%, 17\% and 21\% respectively. This paper is written not only to investigate the aerodynamic performance and stability of the airfoil on Earth, but it extends existing knowledge to the performance of the very same airfoil on Martian conditions, which places limitations on the current usable knowledge that we possess about performance. This is not only a fictional probability, but with the rising possibility of human habitation on Mars\cite{ref2} (e.g., SpaceX), the need to investigate and identify optimality amongst current airfoils is rising even more rapidly. Currently, Mars possesses scarce amounts of critical Oxygen that is required for life and even for the combustion of aviation fuel, making it difficult to think about the possibility for Earth-like aviation on Mars. For this reason, this research paper focuses only on low-speed UAVs that may potentially run on other forms of propulsion that will be discussed later in this paper. Organizations like NASA have already tested probes like Ingenuity\cite{ref3} on Mars and have assessed that they are capable of attaining flight using means other than liquid rocket propulsion. Ingenuity consists of a drone-like structure that is optimized for the Martian atmosphere (see Figure~\ref{fig:ingenuity}); however, no organization till date has tested a UAV (similar to a scaled down version of a large scale aircraft) on Mars.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig01_ingenuity_helicopter.png}
+\caption{NASA's Ingenuity Mars Helicopter alongside the Perseverance rover. Source: NASA.}
+\label{fig:ingenuity}
+\end{figure}
+
+This is what this research paper intends to tackle. By optimizing for a well known low speed airfoil tested by NASA\cite{ref4}, the LS(1) airfoils provide a solid base for this research paper. With largely different conditions such as Reynolds number and air density, Mars is a domain that is not yet explored and has to be done very soon, if there is a possibility of human habitation taking place. This research paper should essentially serve as a starting point for further research on airfoils on the Martian surface, at least for research, if not for human habitation. This paper consists of primary data, including graphs generated (e.g., $C_L/C_D$) by varying the thickness and angle of attack of the LS(1) airfoils under Martian atmospheric conditions. CFD simulations using fixed Martian atmospheric conditions are also included to provide context and a qualitative comparison of the flow fields around a range of airfoils.
+
+Although airfoils are often classified by their camber (asymmetric upper and lower surfaces of an airfoil, intentionally curved to generate maximum aerodynamic efficiency) and thickness, the thickness-to-chord ratio is one of the most influential geometric parameters affecting aerodynamic performance\cite{ref5} (chord length is the length between the foremost and rearmost point on an airfoil).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig02_nasa_airfoil_families.png}
+\caption{Comparison of NASA low-speed airfoil families by thickness, location of maximum thickness, and peak aerodynamic performance. Source: BigFoil.com.}
+\label{fig:airfoilfamily}
+\end{figure*}
+
+Altering the thickness of an airfoil changes its pressure distribution, stall characteristics, and structural capability. In general, thicker airfoils provide greater internal structural volume and can generate higher maximum lift\cite{ref6}, making them suitable for aircraft requiring increased load-carrying capability. However, increased thickness may also lead to higher profile drag, reducing aerodynamic efficiency. Conversely, thinner airfoils often experience lower drag but may produce lower lift and offer reduced structural stiffness. The relationship between airfoil thickness and aerodynamic efficiency has been extensively investigated for terrestrial flight; however, these conclusions cannot be directly applied to the Martian atmosphere. Mars possesses a near-surface atmospheric density of approximately 1--2\% of that of Earth at sea level, resulting in significantly lower Reynolds numbers and fundamentally different flow behaviour around aerodynamic surfaces, including airfoils. Under these conditions, changes in airfoil thickness may influence lift generation and drag characteristics differently from those observed under terrestrial conditions. Consequently, identifying the most aerodynamically efficient thickness becomes an important consideration in the design of future fixed-wing Martian UAVs (see Figure~\ref{fig:mars} for a possible UAV design on Mars).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig03_prandtl_m_concept.png}
+\caption{Illustration of a NASA Prandtl-M fixed-wing concept flying above the Martian surface. Source: NASA / Dennis Calaba.}
+\label{fig:mars}
+\end{figure}
+
+To investigate this relationship, this paper analyses three NASA LS(1) airfoils with thickness-to-chord ratios of 13\%, 17\%, and 21\% under identical simulated Martian atmospheric conditions. By maintaining constant flight conditions while varying only airfoil thickness and angle of attack, the investigation isolates the influence of geometry on aerodynamic performance. The results will provide an insight into the relationship between thickness and lift-to-drag ratio and establish a foundation for selecting efficient low-speed airfoils for future Martian UAVs. This paper will finally end by drawing critical connections including possible suggestions and combinations for the maximum possible efficiency on the Mars atmosphere.
+
+\section{Theoretical Framework}
+
+The below theoretical framework section is the portion of this paper that will delve into the various formulae and structures that will be used later to determine the aerodynamic efficiency of the LS airfoil. The paper will be investigating the lift and drag using a variety of CFD tools that can be seen in the method section. However, the usage of CFD tools does not strictly dictate the use of these formulae while running simulations, however, they are inherent in computing and determining the lift and drag coefficients, which are after all, the center of the investigation.
+
+An airfoil is a cross sectional profile of a wing that governs aerodynamic performance, and is widely used in the aerospace industry to test and evaluate efficiency. Instead of using the entire wing design, including complex structures like the engines and the flaps, engineers optimize for custom made airfoils that mimic the overall shape of the wing, but do not include irregularities\cite{ref7}. Taken along this same approach, this investigation uses NASA-designed airfoils (see Figure~\ref{fig:airfoilfamily} for some examples) to determine efficiency, ignoring other complex geometric elements. Furthermore, the aerodynamic performance of an aircraft is largely determined by how efficiently the airfoil generates lift while minimizing drag. This in real conditions can be quite a challenge, as increasing the thickness can increase lift, but also increase the drag. The major geometric parameters that are part of an airfoil include the chord, camber and thickness to chord ratio. Firstly, a chord is an imaginary line that connects the leading edge of the airfoil to the trailing edge, and this is a critical factor in determining the lift and drag. The camber line (mean line), on the other hand, is the curve lying midway between the upper and lower surfaces from the leading edge to the trailing edge; camber is the maximum distance between this line and the chord. Both are pivotal terms used consistently throughout this paper. This investigation will specifically focus on thickness because it influences factors like the pressure distribution, lift generation and even the stall behavior which help understand aerodynamic efficiency better. Moreover, the NASA LS(1) airfoil family has been chosen to establish credibility while matching the low-speed nature of a possible UAV implementation on Mars. To further understand how an airfoil generates lift, it is first necessary to consider the relationship between the fluid velocity and pressure. This relationship is exhibited in Bernoulli's principle shown in the equation below.
+
+\begin{equation}
+P + \frac{1}{2}\rho v^2 + \rho gh = \text{constant}
+\label{eq:bernoulli}
+\end{equation}
+\noindent Bernoulli's equation\cite{ref8}, where:\\
+$P$ = static pressure (Pa)\\
+$\rho$ = fluid density (kg/m$^3$)\\
+$v$ = fluid velocity (m/s)\\
+$g$ = gravitational acceleration (m/s$^2$)\\
+$h$ = height above a reference point (m)
+
+One of the earliest explanations for lift generation is provided by Bernoulli's principle\cite{ref9}, which relates the velocity of a fluid to its pressure. As air flows around the airfoil, its velocity changes due to the specific geometry of the airfoil. The airflow is therefore not uniform: air accelerates differently over different parts of the airfoil, and this is what produces the pressure differences responsible for lift. Airfoils are designed so that the air over the upper surface moves faster, creating a region of lower pressure, while the air beneath moves more slowly, creating a region of higher pressure. This pressure difference ultimately creates the lift that keeps an aircraft airborne. Equation~(\ref{eq:bernoulli}) expresses this relationship mathematically. The hydrostatic term ($\rho gh$) is neglected because the difference in height between the upper and lower surfaces of the airfoil is negligible, which reduces the equation to $P + \frac{1}{2}\rho v^2 = \text{constant}$ along a streamline.
+
+This principle assumes that the fluid is ideal\cite{ref10}, meaning that it is incompressible, inviscid (has no viscosity) and flows steadily (the flow at any given point does not change with time). Therefore, the total mechanical energy of the fluid along a streamline remains constant, as no energy is lost to heat or turbulence\cite{ref11}. If one form of energy increases, another must decrease to keep the total identical at any two points along the same streamline. This is represented in Equation~(\ref{eq:bernoulli}), where the sum of the static pressure (the pressure energy per unit volume), the dynamic pressure $\frac{1}{2}\rho v^2$ (the kinetic energy per unit volume) and the hydrostatic term $\rho gh$ (the gravitational potential energy per unit volume) is constant. Although Bernoulli's principle provides an intuitive explanation for pressure differences around an airfoil, it does not fully explain lift generation on its own. Modern aerodynamic theory also considers the effects of circulation, viscosity, and momentum conservation, which together provide a more complete description of airflow around an airfoil. Nevertheless, Bernoulli's principle remains an important theoretical foundation for understanding the relationship between pressure distribution and aerodynamic lift.
+
+While Bernoulli's principle provides a simplified explanation for the relation between pressure and lift generation, it assumes an ideal fluid with negligible viscosity and therefore cannot fully describe the complex behavior of real aerodynamic flows. In the real world, airflow around an airfoil is influenced by viscous effects, flow separation and turbulence, all of which play a significant role in determining aerodynamic performance. These phenomena are collectively described by the Navier--Stokes equations below, written for an incompressible Newtonian fluid such as air at low speeds. The momentum equation, Equation~(\ref{eq:ns}), is solved together with the continuity (mass-conservation) condition $\nabla\cdot\mathbf{u} = 0$.
+
+\begin{equation}
+\rho\left(\frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u}\right) = -\nabla P + \mu\nabla^2\mathbf{u} + \rho\mathbf{g}
+\label{eq:ns}
+\end{equation}
+\noindent Incompressible Navier--Stokes momentum equation\cite{ref12}\footnote{This equation involves partial derivatives and vector calculus. It is presented only to establish the theoretical grounding of the analysis and is not used directly to perform any calculations in this paper.}, where:\\
+$\rho$ = fluid density (kg/m$^3$)\\
+$\mathbf{u}$ = velocity vector (m/s)\\
+$t$ = time (s)\\
+$P$ = pressure (Pa)\\
+$\mu$ = dynamic viscosity (Pa$\cdot$s)\\
+$\mathbf{g}$ = gravitational acceleration vector (m/s$^2$)
+
+The left side of the equation represents the inertial term (mass per unit volume multiplied by acceleration) of the moving fluid. The right side represents the forces per unit volume acting on the fluid, namely the pressure gradient, viscous friction and gravity. Together, these terms describe the conservation of momentum within a moving fluid and allow the velocity and pressure fields around aerodynamic bodies to be predicted\cite{ref13}. The first term inside the brackets, $\partial\mathbf{u}/\partial t$, is the local acceleration, which accounts for the change in velocity with time at a fixed point in space; for the steady flows considered in this paper, it is zero. The second term, $(\mathbf{u}\cdot\nabla)\mathbf{u}$, is the convective acceleration, which represents the change in velocity experienced by a fluid particle as it moves to a different position in the flow, even when the flow does not change with time. For instance, air flowing over the upper surface of an airfoil speeds up as it moves from the leading edge towards the point of maximum thickness, even in perfectly steady flow. Together, these two terms form the total (material) acceleration of the fluid, and multiplying by the density $\rho$ converts this acceleration into an inertial force per unit volume. On the right side of the equation, $-\nabla P$ represents the pressure-gradient force, which describes how pressure changes with position and drives the fluid from regions of high pressure towards regions of low pressure.
+
+The viscous term $\mu\nabla^2\mathbf{u}$ accounts for the internal friction of the fluid, where the Laplacian $\nabla^2$ measures how much the velocity at a point differs from the average velocity of its immediate surroundings; viscosity acts to smooth out these differences by diffusing momentum. Finally, the $\rho\mathbf{g}$ term represents the gravitational body force. In external aerodynamics this term has a negligible effect on the aerodynamic forces and is commonly absorbed into the pressure term, but it is included here for completeness. The term ``equations'' is plural because the vector equation represents one momentum equation for each coordinate direction ($x$, $y$, $z$), which are solved together with the continuity equation. Collectively, they show that the acceleration of a fluid is determined by pressure differences, viscous effects and body forces such as gravity. This can be viewed as Newton's second law, $F = ma$, applied per unit volume of fluid: the left-hand side represents mass multiplied by acceleration, and the right-hand side represents the net force.
+
+Partial derivatives are used when a quantity depends on more than one variable. For instance, the temperature in a room depends on position ($x$, $y$, $z$) and time ($t$). Similarly, in Equation~(\ref{eq:ns}), the fluid velocity depends on both position and time, and the partial derivative $\partial\mathbf{u}/\partial t$ represents the change in fluid velocity with time at a fixed location. The symbol $\nabla$, pronounced `nabla', is a vector differential operator that describes how a quantity changes in space. For instance, if the pressure near the leading edge of an airfoil is 105~kPa and the pressure further downstream is 100~kPa, the pressure gradient $\nabla P$ describes how quickly the pressure changes with distance between these two points, and in which direction.
+
+Lift is an aerodynamic force that acts perpendicular to the direction of incoming airflow. It is generated by the pressure difference between the upper and lower surfaces of an airfoil, enabling an aircraft to overcome its weight and remain airborne. The magnitude of lift depends not only on the airfoil geometry but also on the surrounding atmospheric conditions and flight speed. Under Martian conditions, the extremely low atmospheric density reduces the lift generated for a given airfoil, making aerodynamic optimisation essential.
+
+\begin{equation}
+L = \frac{1}{2}\rho v^2 S C_L
+\label{eq:lift}
+\end{equation}
+\noindent Lift equation\cite{ref14}, where:\\
+$L$ = lift force (N)\\
+$\rho$ = air density (kg/m$^3$)\\
+$v$ = airspeed (m/s)\\
+$S$ = wing planform area (m$^2$)\\
+$C_L$ = lift coefficient (dimensionless)
+
+Equation~(\ref{eq:lift}) shows that lift is directly proportional to the air density, the wing area and the lift coefficient, and proportional to the square of the airspeed. Since the Martian atmosphere is significantly less dense than Earth's, an aircraft must compensate with a larger wing area, a higher lift coefficient, or a higher operating speed. In simple terms, the lift coefficient is a dimensionless number that describes how effectively a body or wing generates lift for a given dynamic pressure and area, and it becomes a critical parameter in evaluating the suitability of an airfoil for Martian flight conditions.
+
+Drag is the aerodynamic force that acts parallel and opposite to the direction of motion, resisting an aircraft's forward movement. It originates from pressure differences around the airfoil and viscous friction between the airflow and the airfoil surface. Minimising drag is essential for improving flight efficiency, reducing energy consumption, and extending the operational range of an aircraft.
+
+\begin{equation}
+D = \frac{1}{2}\rho v^2 S C_D
+\label{eq:drag}
+\end{equation}
+\noindent Drag equation\cite{ref15}, where:\\
+$D$ = drag force (N)\\
+$\rho$ = air density (kg/m$^3$)\\
+$v$ = airspeed (m/s)\\
+$S$ = wing planform area (m$^2$)\\
+$C_D$ = drag coefficient (dimensionless)
+
+Similar to lift, drag increases in proportion to the air density and the wing area, and with the square of the airspeed. However, the drag coefficient depends strongly on airfoil geometry and operating conditions, particularly the angle of attack, which is also being investigated in this paper. Since excessive drag reduces overall aerodynamic performance, it is essential to understand how airfoil thickness influences the drag coefficient, especially in the Mars atmosphere.
+
+While lift and drag both individually describe the aerodynamic forces acting on an aircraft, aircraft performance is more effectively assessed using the lift-to-drag ratio. This parameter represents the amount of lift produced for every unit of drag generated, and is widely used as a measure of aerodynamic efficiency. Moreover, airfoils with higher lift-to-drag ratio require less energy to maintain flight, and are therefore more suitable for long endurance applications like planetary exploration UAVs.
+
+\begin{equation}
+\frac{L}{D} = \frac{\frac{1}{2}\rho v^2 S C_L}{\frac{1}{2}\rho v^2 S C_D} = \frac{C_L}{C_D}
+\label{eq:ld}
+\end{equation}
+\noindent Lift-to-drag ratio\cite{ref16}, where:\\
+$C_L$ = lift coefficient\\
+$C_D$ = drag coefficient\\
+Because the density, airspeed and wing area are common to both forces, they cancel, and the lift-to-drag ratio depends only on the two coefficients.
+
+A higher lift-to-drag ratio indicates that an airfoil generates greater lift while producing relatively little drag, making it more aerodynamically efficient. As aerodynamic coefficients are independent of the physical size of the airfoil, this ratio provides a basis for comparing different airfoil geometries under identical operating conditions. Consequently, the lift-to-drag ratio serves as the primary performance parameter being evaluated throughout this investigation.
+
+In addition to lift and drag, aerodynamic forces generate a pitching moment that tends to rotate the airfoil about its aerodynamic center. This influences the longitudinal stability of an aircraft, and hence determines the control forces to maintain steady flight\cite{ref17}. Rather than using this pitching moment directly, aerodynamic analysis commonly employs the pitching moment coefficient, to create meaningful comparison between different airfoils.
+
+\begin{equation}
+C_m = \frac{M}{\frac{1}{2}\rho v^2 S c}
+\label{eq:cm}
+\end{equation}
+\noindent Pitching moment coefficient, where:\\
+$C_m$ = pitching moment coefficient (dimensionless)\\
+$M$ = pitching moment (N$\cdot$m)\\
+$\rho$ = air density (kg/m$^3$)\\
+$v$ = airspeed (m/s)\\
+$S$ = wing planform area (m$^2$)\\
+$c$ = chord length (m)\\
+For a two-dimensional airfoil section, as analysed in XFLR5, the moment is taken per unit span and $S$ is replaced by the chord, giving $C_m = M'/(\frac{1}{2}\rho v^2 c^2)$. XFLR5 reports $C_m$ about the quarter-chord point.
+
+Positive values of the pitching moment coefficient generally indicate a nose up tendency, whereas negative corresponds to nose down. Although this investigation primarily focuses on aerodynamic efficiency, the pitching moment coefficient provides additional insight into the stability characteristics of each airfoil under Martian atmospheric conditions.
+
+The Reynolds number is a critical parameter that characterises the nature of fluid flow around an object\cite{ref18}. It represents the ratio of inertial to viscous forces within a fluid and plays a fundamental role in determining boundary-layer transition, flow separation and aerodynamic performance. Since the Martian atmosphere has a significantly lower density than that of Earth, aircraft operating on Mars experience substantially lower Reynolds numbers, resulting in different aerodynamic characteristics.
+
+\begin{equation}
+Re = \frac{\rho v c}{\mu}
+\label{eq:re}
+\end{equation}
+\noindent Reynolds number\cite{ref19}, where:\\
+$Re$ = Reynolds number (dimensionless)\\
+$\rho$ = air density (kg/m$^3$)\\
+$v$ = airspeed (m/s)\\
+$c$ = chord length (m)\\
+$\mu$ = dynamic viscosity (Pa$\cdot$s)
+
+On Earth, Reynolds numbers range from around 100,000 for small aircraft to tens of millions for large airliners. At such high Reynolds numbers, inertial forces dominate over viscous forces and the boundary layer over most of the wing becomes turbulent. In the Martian atmosphere, the much lower air density means that the same aircraft flying at the same airspeed has a much smaller Reynolds number. Viscous effects are therefore relatively more important, the boundary layer remains laminar over a larger portion of the airfoil, and it becomes more prone to laminar separation. To ensure a fair comparison between the selected airfoils, the Reynolds number is maintained constant throughout all simulations, thereby isolating the effects of airfoil thickness and angle of attack on aerodynamic performance, instead of flow dynamics.
+
+The Mach number is another dimensionless parameter that compares an aircraft's velocity to the local speed of sound. It is commonly used to determine whether compressibility effects become significant within the airflow. As aircraft approach transonic and supersonic speeds, changes in air density and shock-wave formation begin to influence aerodynamic performance.
+
+\begin{equation}
+M = \frac{v}{a}
+\label{eq:mach}
+\end{equation}
+\noindent Mach number\cite{ref20}, where:\\
+$M$ = Mach number (dimensionless)\\
+$v$ = airspeed (m/s)\\
+$a$ = local speed of sound (m/s)
+
+The simulations conducted in this paper are performed at a constant low Mach number representative of subsonic flight. For the selected airspeed of 40~m/s and a near-surface Martian speed of sound of roughly 230--240~m/s, $M \approx 0.17$. Under these conditions, compressibility effects remain small (at Mach numbers below approximately 0.3, changes in air density caused by the flow itself are minor, so the air can be treated as incompressible, which greatly simplifies the analysis), allowing the aerodynamic performance of the selected NASA LS airfoils to be evaluated primarily as a function of thickness and angle of attack rather than high-speed flow phenomena.
+
+\section{Research Methodology}
+
+This investigation is a quantitative computational study, primarily using the open-source tool XFLR5, along with the cloud-based CFD platform SimScale for the flow visualisations. Both tools are freely accessible online (see the bibliography for links). This investigation also uses publicly available coordinate (.dat) files for the selected NASA LS(1) airfoils, obtained from BigFoil.com\cite{ref21,ref22,ref23}, which republishes the coordinates of the UIUC Airfoil Coordinates Database\cite{ref30}. Before using XFLR5 to run aerodynamic simulations, the coordinates were obtained for each of the three thickness-to-chord ratios (13\%, 17\% and 21\%) (see Figures~\ref{fig:diag1}--\ref{fig:diag3} for the geometry of each airfoil). This is essential because artificially scaling the thickness of a single airfoil in software, without regard to its design, would also alter its camber distribution and pressure recovery, making it difficult to isolate the effect of thickness. For this reason, this investigation uses airfoils that were designed by NASA with the predefined thickness-to-chord ratios. The exact geometries used were the NASA/Langley LS(1)-0413 (also designated GA(W)-2), LS(1)-0417 (GA(W)-1) and LS(1)-0421 airfoils. The airfoil name stored in the header of each exported XFLR5 polar file was checked against the corresponding coordinate file to confirm the geometry used in each simulation; all coordinate files and polar outputs are provided in the supporting repository (see the Data Availability Statement).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig04_ls1-0413_geometry.png}
+\caption{Geometry of the NASA LS(1)-0413 (GA(W)-2) airfoil (13\% thickness-to-chord ratio), showing the surface coordinates (blue) and camber line (red). Plotted directly from the coordinate file imported into XFLR5\cite{ref21,ref30}.}
+\label{fig:diag1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig05_ls1-0417_geometry.png}
+\caption{Geometry of the NASA LS(1)-0417 (GA(W)-1) airfoil (17\% thickness-to-chord ratio), showing the surface coordinates (blue) and camber line (red). Source: BigFoil.com\cite{ref22}; the corresponding coordinate file was imported into XFLR5.}
+\label{fig:diag2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig06_ls1-0421_geometry.png}
+\caption{Geometry of the NASA LS(1)-0421 airfoil (21\% thickness-to-chord ratio), showing the surface coordinates (blue) and camber line (red). Source: BigFoil.com\cite{ref23}; the corresponding coordinate file was imported into XFLR5.}
+\label{fig:diag3}
+\end{figure}
+
+These coordinate files were then imported into XFLR5 individually, where a Type-1 (fixed Reynolds number and Mach number) viscous polar analysis\cite{ref24} was created using the Martian atmospheric parameters summarised in Table~\ref{tab:params}. The software then generated the aerodynamic coefficients, including the lift coefficient ($C_L$), drag coefficient ($C_D$), pitching moment coefficient ($C_m$) and lift-to-drag ratio ($C_L/C_D$), for angles of attack from 0$^\circ$ to 14$^\circ$ in increments of 1$^\circ$. This resulted in a total of 45 aerodynamic simulations across the three selected airfoil thicknesses, of which 42 converged. XFoil did not converge at $\alpha = 13^\circ$ for LS(1)-0413 (beyond stall) or at $\alpha = 1^\circ$ and $6^\circ$ for LS(1)-0421 (where the drag polar shows a change in the laminar-separation regime), even with boundary-layer initialisation disabled, 0.1$^\circ$ increments approached from either side, and up to 300 iterations. These points are omitted rather than interpolated and appear as gaps in Figures~\ref{fig:cl}--\ref{fig:dragpolar}; the operating conditions and missing points of each polar file can be checked with the verification script in the supporting repository.
+
+While creating simulations on XFLR5, it is essential to understand that this tool is not used as an aid for visualization (visualization is done using SimScale post meshing and other complex processes); instead, this software was used to generate the critical data needed for this investigation, such as lift, drag and pitching moment coefficients and their variation with angle of attack. XFLR5 uses the specified Reynolds number, Mach number and transition criterion, together with a coupled inviscid--viscous (panel and boundary-layer) model, to calculate the required coefficients and export them as a .csv polar file.
+
+A short Python program was then used to convert the .csv data into seven graphs (Figures~\ref{fig:cl}--\ref{fig:optaoa}) that are used to draw comparisons and determine the most suitable airfoil and angle of attack for operation within the Martian atmosphere. These graphs comprise $C_L$, $C_D$, $C_L/C_D$ and $C_m$ versus angle of attack, the drag polar ($C_L$ versus $C_D$), and two summary plots illustrating the effect of airfoil thickness on aerodynamic performance.
+
+XFLR5 is a tool that is suitable for low Reynolds number analysis such as this, as it limits computational complexity while maintaining good predictive accuracy for attached subsonic flows. Given that the simulations were performed at a significantly low Mach number, compressibility effects can also be neglected, as discussed extensively in the theoretical framework. Moreover, the viscous--inviscid coupling method used by XFLR5 reduces the computation time, as it divides the flow into a thin viscous boundary layer near the surface (where friction acts) and an outer inviscid flow, instead of resolving the entire flow field around the airfoil as SimScale does (approximately 15 minutes per computation). Consequently, XFLR5 was chosen for the calculation of the aerodynamic coefficients and SimScale\cite{ref25} for the full CFD visualisation. The SimScale CFD simulations were performed only at an angle of attack of 0$^\circ$ under identical Martian atmospheric conditions and are included in the appendix solely to provide qualitative visualisation of the airflow around each airfoil; the solver and meshing parameters used for these simulations are summarised in Table~\ref{tab:SimScale}, alongside the corresponding CFD figures. The quantitative analysis presented throughout this investigation is based entirely on the aerodynamic coefficients generated using XFLR5.
+
+The Martian atmospheric conditions and simulation parameters used are summarised in Table~\ref{tab:params}.
+
+\begin{table}[t]
+\centering
+\caption{Martian atmospheric and XFLR5 simulation parameters\cite{ref26}}
+\label{tab:params}
+\begin{tabular}{|p{0.52\linewidth}|p{0.28\linewidth}|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Air density & 0.020 kg/m$^3$ \\
+\hline
+Dynamic viscosity & $1.08\times10^{-5}$ Pa$\cdot$s \\
+\hline
+Reynolds number & 100,000 \\
+\hline
+Mach number (at 40 m/s) & 0.17 \\
+\hline
+Airspeed & 40 m/s \\
+\hline
+Chord length & 1.35 m (small UAV) \\
+\hline
+Transition criterion, $N_{crit}$ & 9 \\
+\hline
+\end{tabular}
+\end{table}
+
+The air density was fixed at 0.020~kg/m$^3$, representative of the average density near the Martian surface. This value is approximately 1.6\% of Earth's standard sea-level density (1.225~kg/m$^3$), providing a realistic simulation of the Martian atmosphere. Similarly, the dynamic viscosity was set to $1.08\times10^{-5}$~Pa$\cdot$s, corresponding to the carbon dioxide (CO$_2$)-dominated Martian atmosphere at typical surface temperatures. This value represents the viscous properties of the Martian atmosphere and is used to calculate the Reynolds number. Because the aerodynamic coefficients calculated by XFLR5 are dimensionless, they depend on the size of the airfoil only through the Reynolds number; a chord length of 1.35~m was therefore selected so that, together with the airspeed below, the Reynolds number is exactly 100,000 for every airfoil. The free-stream velocity of 40~m/s (144~km/h) was selected to represent a realistic cruise speed for a fixed-wing Martian UAV while maintaining low-subsonic flight.
+
+Based on the selected values above, the Reynolds number is calculated using Equation~(\ref{eq:re}):
+\begin{align*}
+Re &= \frac{\rho v c}{\mu} = \frac{(0.020)(40)(1.35)}{1.08\times 10^{-5}} \\
+Re &= 100{,}000
+\end{align*}
+
+\enlargethispage{2\baselineskip}
+The transition criterion was fixed at $N_{crit} = 9$, the default value in XFOIL/XFLR5, which corresponds to a low-disturbance free stream such as an average wind tunnel\cite{ref27}. Keeping this value constant ensures that the boundary-layer transition model remains identical for all airfoils, so that differences in aerodynamic performance can be attributed to geometry rather than modelling. XFLR5 predicts the transition from laminar to turbulent flow using the $e^N$ method. Small disturbances in the laminar boundary layer grow as they travel downstream, and the amplification factor $N$ is defined through
+\[ \frac{A}{A_0} = e^{N}, \]
+where $A_0$ is the initial amplitude of the most unstable disturbance, $A$ is its amplitude at a given point on the airfoil, and $e$ is Euler's number. Transition to turbulence is predicted at the point where $N$ first reaches $N_{crit}$. With $N_{crit} = 9$, transition occurs once disturbances have grown by a factor of $e^{9} \approx 8{,}100$. A higher $N_{crit}$ therefore represents a quieter (less turbulent) free stream, in which the boundary layer remains laminar for longer, whereas a lower value represents a more disturbed free stream, in which transition occurs earlier. The value of $N_{crit}$ is thus a property of the assumed flow environment rather than a design choice for the airfoil.
+
+\FloatBarrier
+\refstepcounter{section}
+\twocolumn[
+  \begin{@twocolumnfalse}
+    {\bfseries\thesection\hspace{1em}Results\par}
+    \vspace{0.8em}
+    \textit{(All graphs were generated with Python\cite{ref28} from the .csv polar data exported by XFLR5, under the conditions listed in Table~\ref{tab:params}.)}
+    \vspace{0.8em}
+
+    {\centering
+    \includegraphics[width=0.85\textwidth]{fig07_cl_vs_alpha.png}\par
+    }
+    \captionof{figure}{Lift coefficient ($C_L$) versus angle of attack ($\alpha = 0$--$14^\circ$) for the NASA LS(1)-0413, LS(1)-0417 and LS(1)-0421 airfoils under the simulated Martian conditions. The graph compares the lift-generating capability of each airfoil and shows how thickness influences lift generation up to stall.}
+    \label{fig:cl}
+    \vspace{1em}
+
+    {\centering
+    \includegraphics[width=0.85\textwidth]{fig08_cd_vs_alpha.png}\par
+    }
+    \captionof{figure}{Drag coefficient ($C_D$) versus angle of attack ($\alpha$) for the three NASA LS(1) airfoils. Since drag directly determines the power required to maintain flight, the graph shows the drag penalty associated with increasing the angle of attack under Martian operating conditions.}
+    \label{fig:cd}
+  \end{@twocolumnfalse}
+]
+
+\FloatBarrier
+\twocolumn[
+  \begin{@twocolumnfalse}
+    {\centering
+    \includegraphics[width=0.85\textwidth]{fig09_lift_to_drag_vs_alpha.png}\par
+    }
+    \captionof{figure}{Lift-to-drag ratio ($C_L/C_D$) versus angle of attack ($\alpha$) for the three NASA LS(1) airfoils. As $C_L/C_D$ is the primary measure of aerodynamic efficiency in this study, the graph identifies the angle at which each airfoil reaches its maximum efficiency and allows direct comparison between the thickness ratios.}
+    \label{fig:clcd}
+    \vspace{1em}
+
+    {\centering
+    \includegraphics[width=0.85\textwidth]{fig10_cm_vs_alpha.png}\par
+    }
+    \captionof{figure}{Pitching moment coefficient ($C_m$, about the quarter-chord point) versus angle of attack ($\alpha$) for the three NASA LS(1) airfoils. Although aerodynamic efficiency is the primary focus of this investigation, $C_m$ characterises the pitching behaviour of each airfoil section and is considered alongside its performance.}
+    \label{fig:cm}
+  \end{@twocolumnfalse}
+]
+
+\FloatBarrier
+\twocolumn[
+  \begin{@twocolumnfalse}
+    {\centering
+    \includegraphics[width=0.85\textwidth]{fig11_drag_polar.png}\par
+    }
+    \captionof{figure}{Drag polar ($C_L$ versus $C_D$) for the three NASA LS(1) airfoils. With the angle of attack eliminated, the drag polar directly illustrates the trade-off between lift generation and drag across the operating range.}
+    \label{fig:dragpolar}
+    \vspace{1em}
+
+    {\centering
+    \includegraphics[width=0.75\textwidth]{fig12_max_lift_to_drag_vs_thickness.png}\par
+    }
+    \captionof{figure}{Maximum lift-to-drag ratio, $(C_L/C_D)_{max}$, versus thickness-to-chord ratio (13\%, 17\% and 21\%). Considering only the peak efficiency of each airfoil, the graph provides a concise comparison of the three airfoils.}
+    \label{fig:maxclcd}
+  \end{@twocolumnfalse}
+]
+
+\FloatBarrier
+\twocolumn[
+  \begin{@twocolumnfalse}
+    {\centering
+    \includegraphics[width=0.75\textwidth]{fig13_optimum_alpha_vs_thickness.png}\par
+    }
+    \captionof{figure}{Angle of attack at which the maximum lift-to-drag ratio occurs, versus thickness-to-chord ratio. The graph identifies the most aerodynamically efficient operating condition of each airfoil and shows how the optimum angle changes with thickness.}
+    \label{fig:optaoa}
+  \end{@twocolumnfalse}
+]
+
+\FloatBarrier
+\subsection{Results Discussion}
+
+This results discussion section will evaluate the impact of changing airfoil thickness on its aerodynamic performance. By considering Figures~\ref{fig:cl}--\ref{fig:optaoa}, this discussion will primarily focus on lift generation, drag characteristics, aerodynamic efficiency, stability, and finally making critical optimisations and suggestions for the best possible airfoil and angle of attack (optimised considering the Martian atmosphere). Figure~\ref{fig:cl} provides an insight into the trend of the lift with the angle of attack, and as seen in the graph, where the lift consistently increases with the angle of attack amongst all three airfoil thicknesses. This is because a higher angle of attack increases the pressure difference between the lower and upper surfaces (see Bernoulli's principle, Equation~(\ref{eq:bernoulli})), which generates lift. The increase in lift with the angle of attack is the overall trend, however, LS(1)-0413 reaches its maximum lift at 10$^\circ$ and its lift falls beyond this angle, indicating stall. From 12$^\circ$ onwards, LS(1)-0417 produces higher lift than LS(1)-0413, and by 14$^\circ$ LS(1)-0421 does as well. This behavior is expected, as increasing the airfoil thickness increases the camber-like flow effects, allowing a larger pressure difference to occur across the surface, increasing the lift. However, the influence of airfoil thickness on the lift is less straightforward up to 10$^\circ$, where the LS(1)-0413 airfoil produces more lift than both LS(1)-0417 and LS(1)-0421 at every angle. These observations indicate that although thicker airfoils may offer greater lift potential at high angles of attack, they do not necessarily provide superior aerodynamic performance over the complete flight envelope. This trade-off is examined further through the drag and lift-to-drag ratio analyses later in the discussion.
+
+Figure~\ref{fig:cd} represents the variation of the drag coefficient with the angle of attack for the same three airfoils. Similar to the lift coefficient, the drag coefficient also increases with the angle of attack, but only beyond the angle of minimum drag (5$^\circ$ for LS(1)-0413, 7$^\circ$ for LS(1)-0417 and 8$^\circ$ for LS(1)-0421). Below these angles, all three airfoils show a reduction in drag coefficient before it rises, this is because at lower angles, the airflow remains largely attached to the airfoil surface and the aerodynamic loss remains minimal. But as the surface area exposed increases, the drag also increases after a given angle. Surprisingly, the drag faced by the LS(1)-0421 airfoil is consistently lower than that of the LS(1)-0413 airfoil from 8$^\circ$ onwards, this suggests that under the simulated Martian conditions, airfoil geometry influences drag more significantly than thickness alone. The smoother pressure recovery and the profile of the thicker LS(1)-0421 airfoil may delay flow separation or reduce pressure losses at higher angles of attack, resulting in lower drag despite its thickness. These observations prove that the typical conditions of thickness affecting the drag is not evident in the low density atmosphere of Mars, where thicker airfoils could prove to be more aerodynamically efficient. Consequently, the aerodynamic efficiency of each airfoil must be evaluated by simultaneously considering the lift, drag, and the thickness to chord length ratio.
+
+Figure~\ref{fig:clcd} provides a critical insight into the variation of the lift-to-drag ratio with different angles of attack for each of the investigated airfoils. As discussed earlier in the theoretical framework, this paper will be looking to optimize solutions entirely based on lift-drag ratio maximization, which is the key to aerodynamic efficiency. The graph shows that the highest $C_L/C_D$ is achieved by the LS(1)-0413 airfoil at an angle of attack of 5$^\circ$, followed by LS(1)-0417 (7$^\circ$) and finally LS(1)-0421 (9$^\circ$). LS(1)-0421 has a higher lift-to-drag ratio than LS(1)-0413 from 10$^\circ$ onwards, consistent with the trends in Figures~\ref{fig:cl} and \ref{fig:cd}. Although the peak of LS(1)-0413 is about 25\% higher than that of LS(1)-0417, its efficiency falls more rapidly beyond the peak, and the 17\% airfoil exceeds it at most angles of 7$^\circ$ and above, giving LS(1)-0417 a broader high-efficiency range at higher angles of attack. These results suggest that increasing airfoil thickness does not necessarily improve overall aerodynamic efficiency. While thicker airfoils possess the potential to generate greater lift at higher angles of attack (LS(1)-0421), this advantage is offset by the associated increase in aerodynamic losses, resulting in a lower lift-to-drag ratio. Conversely, the thinnest airfoil (LS(1)-0413) produces both the highest lift and the lowest drag at low-to-moderate angles of attack, giving it the highest peak efficiency.
+
+Figure~\ref{fig:cm} illustrates the relation between the pitching moment coefficient with the angle of attack of the three NASA airfoils. Although aerodynamic efficiency is primarily dependent upon the lift-to-drag ratio and the thickness, the pitching moment coefficient provides a valuable insight into the longitudinal stability of each airfoil at each angle. Across all the investigated airfoils, the pitching moment is negative (apart from small positive values for LS(1)-0421 at 0$^\circ$ and 2$^\circ$), indicating a nose down tendency, which is characteristic of many conventional airfoil geometries. Importantly none of the airfoils display any major fluctuations in the coefficient, suggesting that their longitudinal stability remains predictable. The LS(1)-0417 airfoil demonstrates the most consistent pitching coefficient, indicative of maximum stability, particularly between 6$^\circ$ and 14$^\circ$. Followed by LS(1)-0421, which maintains a pitching moment closer to 0, but not necessarily indicative of stability as it also displays some fluctuations. The LS(1)-0413 displays larger variations in Cm particularly at larger angles of attack, signalling greater sensitivity to changes in flight attitude (angle of attack), making it the most unstable airfoil amongst the three. To add on, the pitching moment coefficient and its impact on efficiency is significantly smaller as compared to lift and drag, and is hence not going to be the primary deciding factor while optimising for the best airfoil and angle of attack suitable for the Martian atmosphere. Furthermore, for autonomous Martian UAVs, having a predictable pitching moment coefficient could be particularly useful as it reduces the frequency of control surface corrections. These corrections often reduce efficiency by using more fuel or energy (in case of motor powered propulsion) which is scarce in the Martian regime.
+
+The drag polar ($C_L$ versus $C_D$) in Figure~\ref{fig:dragpolar} is critical, as unlike previous figures which determine lift and drag independently as functions of angle of attack, this graph directly illustrates the tradeoff between lift generation and drag production. All three airfoils exhibit a non-linear drag polar, indicating that drag increases at an accelerating rate as higher lift is achieved. At low lift coefficients the drag remains low, allowing efficient operation. However, as the lift approaches its maximum value, the drag increases disproportionately, reducing the benefit of the increase in lift. Moreover, LS(1)-0421 is capable of attaining higher lift coefficients for a given drag than the LS(1)-0413 airfoil, which experiences a rapid increase in drag at higher lift coefficients. LS(1)-0413 reaches moderate lift coefficients ($C_L \approx 0.9$) at the lowest drag of the three airfoils, which leads to its maximum aerodynamic efficiency, while LS(1)-0417 attains the highest maximum lift coefficient.
+
+Figure~\ref{fig:maxclcd} and Figure~\ref{fig:optaoa} summarize all the findings found in Figures~\ref{fig:cl}--\ref{fig:dragpolar}. Figure~\ref{fig:maxclcd} illustrates the relation between the maximum lift-to-drag ratio and the airfoil thickness. This graph provides a critical insight into which airfoil is the most efficient in the Martian atmosphere. Since the lift-to-drag ratio is being maximised (more lift per unit drag is the desired outcome for efficiency), the \textbf{LS(1)-0413 is the most aerodynamically efficient airfoil in the Martian atmosphere}. Its maximum lift-to-drag ratio of 49.99 exceeds that of LS(1)-0417 (39.94) by 10.05, while LS(1)-0421 has a significantly lower aerodynamic efficiency (29.69) due to multiple factors like thickness and boundary layer separation, and is therefore not considered further in the optimisation. For these reasons, the \textbf{NASA LS(1)-0413 airfoil is the best suited airfoil to function in the Martian atmosphere} on the lift-to-drag criterion used in this study, at an angle of attack of 5$^\circ$ (as represented in Figure~\ref{fig:optaoa}). If an alternative airfoil is to be considered, then it would be the LS(1)-0417: its peak efficiency is lower, but it maintains a higher lift-to-drag ratio than LS(1)-0413 at most angles of 7$^\circ$ and above and shows smaller variation in $C_m$. Collectively, Figures~\ref{fig:maxclcd} and \ref{fig:optaoa} provide a clear answer to the research question, by demonstrating that increasing airfoil thickness does not produce improvement in performance. Instead, peak efficiency decreases as thickness increases, and a thickness of 13\% at an angle of attack of 5$^\circ$ offers the highest aerodynamic efficiency. Figures~\ref{fig:cfd413}, \ref{fig:cfd417} and \ref{fig:cfd421} show the SimScale CFD visualisations for the NASA LS(1)-0413, LS(1)-0417 and LS(1)-0421 airfoils, simulated under the same Martian conditions (Table~\ref{tab:params}) at $\alpha = 0^\circ$. Figure~\ref{fig:cfd0012} shows the CFD simulation of the NACA 0012 airfoil, which is not part of the NASA LS(1) series but is included for comparison. Finally, Figure~\ref{fig:cfdc5} shows the CFD simulation of a representative Lockheed C-5 Galaxy wing airfoil section, which is included as a qualitative reference to illustrate the flow characteristics of an airfoil optimized for Earth conditions. The CFD simulations provide a visual representation of airflow patterns, stagnation points, and wake formation around each airfoil, complementing the quantitative analysis presented in the results section.
+
+\vspace{0.5em}
+\noindent\textbf{Optimisation recommendation based on results:}
+\begin{enumerate}
+    \item \textbf{NASA LS(1)-0413 ($\alpha = 5^\circ$): $(C_L/C_D)_{max} = 49.99$}
+    \item \textbf{NASA LS(1)-0417 ($\alpha = 7^\circ$): $(C_L/C_D)_{max} = 39.94$}
+\end{enumerate}
+
+\FloatBarrier
+\refstepcounter{section}
+\twocolumn[
+  \begin{@twocolumnfalse}
+    {\bfseries\thesection\hspace{1em}CFD Simulation Results\par}
+    \vspace{0.8em}
+    \noindent SimScale was used to generate qualitative flow visualisations around each airfoil at an angle of attack of 0$^\circ$ under the Martian atmospheric conditions specified in Table~\ref{tab:params}. The principal solver and meshing parameters used for these simulations are summarised in Table~\ref{tab:SimScale}. Mesh quality was checked using the aspect-ratio inspection tool available in the SimScale mesh interface; no numerical mesh-quality report was exported, and no formal mesh-independence study was performed. The mesh settings below reflect the confirmed SimScale configuration used to produce the visualisations that follow.
+    \vspace{0.8em}
+
+    \captionof{table}{SimScale CFD parameters used for qualitative flow visualization.}
+    \label{tab:SimScale}
+    \vspace{0.3em}
+    {\centering
+    \begin{tabular}{|p{0.30\textwidth}|p{0.30\textwidth}|}
+    \hline
+    \textbf{Parameter} & \textbf{Specification} \\
+    \hline
+    Flow formulation & Incompressible, steady-state \\
+    \hline
+    Turbulence model & k-$\omega$ SST \\
+    \hline
+    Velocity inlet & $u_x = 40$ m/s \\
+    \hline
+    Airfoil chord & 1 m ($Re \approx 74{,}000$) \\
+    \hline
+    Pressure outlet & 0 Pa \\
+    \hline
+    Meshing algorithm & Standard \\
+    \hline
+    Mesh sizing & Automatic \\
+    \hline
+    Mesh fineness & 5 \\
+    \hline
+    Curvature treatment & Automatic \\
+    \hline
+    Physics-based meshing & Enabled \\
+    \hline
+    Hex element core & Enabled \\
+    \hline
+    Automatic extrusion meshing & Disabled \\
+    \hline
+    Final mesh & $\approx$553,000 cells; $\approx$316,800 nodes \\
+    \hline
+    \end{tabular}\par
+    }
+    \vspace{1em}
+
+    \begin{center}
+    {\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\includegraphics[width=\linewidth]{fig14_cfd_ls1-0413.png}}
+    \captionof{figure}{Velocity-magnitude contours around the NASA LS(1)-0413 airfoil (13\% thickness-to-chord ratio), computed in SimScale at $\alpha = 0^\circ$ using the conditions in Tables~\ref{tab:params} and \ref{tab:SimScale}. The free-stream velocity for all airfoils is 40~m/s; regions exceeding this speed result from flow acceleration around the airfoil geometry. This airfoil shows a clear stagnation at the leading edge, where the incoming airflow slows down before accelerating over the top of the airfoil and reducing in velocity at the bottom (to generate lift). We can also see a slow moving wake just at the trailing edge of the airfoil, demonstrating momentum loss. Moreover, the thin wake and smooth gradients suggest attached flow over most of the airfoil surface at the simulated operating condition.}
+    \label{fig:cfd413}
+    \end{minipage}}
+    \end{center}
+    \vspace{1em}
+  \end{@twocolumnfalse}
+]
+
+\FloatBarrier
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \begin{center}
+    {\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\includegraphics[width=\linewidth]{fig15_cfd_ls1-0417.png}}
+    \captionof{figure}{Velocity-magnitude contours around the NASA LS(1)-0417 airfoil (17\% thickness-to-chord ratio), SimScale, $\alpha = 0^\circ$. This airfoil also exhibits a well defined stagnation point at the leading edge followed by smooth acceleration of the flow around the airfoil surfaces. Compared to other LS airfoils, the velocity appears more uniformly distributed while the wake remains relatively narrow.}
+    \label{fig:cfd417}
+    \end{minipage}}
+    \hfill
+    {\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\includegraphics[width=\linewidth]{fig16_cfd_ls1-0421.png}}
+    \captionof{figure}{Velocity-magnitude contours around the NASA LS(1)-0421 airfoil (21\% thickness-to-chord ratio), SimScale, $\alpha = 0^\circ$. The velocity distribution shows the expected stagnation region at the leading edge and accelerated flow over the entire surface. Due to the greater thickness of the airfoil, the high-velocity region extends further around the profile before transitioning into the wake. The downstream wake also appears slightly broader than that in the thinner airfoils suggesting increased disturbance of surrounding flow and a larger momentum deficit.}
+    \label{fig:cfd421}
+    \end{minipage}}
+    \end{center}
+    \vspace{1em}
+    \begin{center}
+    {\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\includegraphics[width=\linewidth]{fig17_cfd_naca0012.png}}
+    \captionof{figure}{Velocity-magnitude contours around the NACA 0012 airfoil, SimScale, $\alpha = 0^\circ$, Martian conditions. The NACA 0012 airfoil is not part of the NASA LS(1) airfoil series, but it produces a symmetric velocity distribution (due to its symmetric shape). This airfoil is therefore simulated in the Martian atmosphere to establish a comparison between asymmetric airfoils such as the LS series and the baseline NACA 0012 airfoil. This airfoil also has a distinct stagnation point at the leading edge followed by nearly identical flow acceleration over the upper and lower surfaces. The wake remains relatively narrow and aligned with the freestream indicating stability under the simulated conditions.}
+    \label{fig:cfd0012}
+    \end{minipage}}
+    \hfill
+    {\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\includegraphics[width=\linewidth]{fig18_cfd_c5a.png}}
+    \captionof{figure}{Velocity-magnitude contours around a representative Lockheed C-5 Galaxy wing airfoil section, SimScale, $\alpha = 0^\circ$. The section exhibits the characteristic flow pattern of a cambered transport-aircraft airfoil designed for Earth atmospheric conditions. The velocity field displays a pronounced acceleration over the upper surface, with stagnation at the leading edge. A downstream wake forms behind the trailing edge as the flow gradually returns towards the free-stream velocity (unlike the LS(1) airfoils, where the flow returned to the free-stream velocity more quickly). This simulation is presented as a qualitative reference to highlight the flow characteristics of an airfoil optimized for heavy lift aircraft on Earth conditions, rather than as a candidate configuration for Martian flight.}
+    \label{fig:cfdc5}
+    \end{minipage}}
+    \end{center}
+    \vspace{1em}
+  \end{@twocolumnfalse}
+]
+
+\FloatBarrier
+\clearpage
+\section{Conclusions and Limitations}
+\balance
+
+This investigation was conducted under several assumptions that made it easy to calculate and obtain parameters like the lift and drag coefficient. Firstly, the assumption was that the flow was incompressible. This was essential as compressible flow dynamics becomes increasingly difficult to model and compute with compressible flow conditions. Moreover, since the simulation was entirely modelled for a low-speed UAV flight under 40m/s, the assumption of incompressibility can be considered to be valid (compressibility of air becomes negligible under certain speeds\cite{ref29}). This experiment also did not account for transient atmospheric variations, turbulence induced by terrain, dust storms, or temperature, which could be potential targets for any future work in the field. Aircraft propulsion is another important consideration when evaluating Martian flight. Conventional Earth aircraft use a range of propulsion systems including turbofan, turbojet, turboprop, and electrically driven propellers. Jet engines are mostly turbofans and turbojets, which rely on sufficient atmospheric density to compress air and sustain combustion. Due to an extremely low atmospheric density on Mars, these propulsion systems become inefficient and impractical. Consequently high speed airfoils are unlikely to represent viable design probabilities for Martian aerial vehicles. Furthermore, the deployment of Earth-like aircraft on Mars is not viable with the current propulsion technology. Given that electrically driven rotors and propellers can work on Mars (as demonstrated by Ingenuity), UAVs using such propulsion are the most practical solution (electric propeller systems are currently efficient and viable mainly on small aircraft such as UAVs or drones). For these reasons, this study focuses on low speed airfoils suitable for electrically powered fixed-wing UAVs driven by motors or propellers. This propulsion is also the most feasible approach for sustained powered flight within the Martian atmosphere without the use of liquid combustion engines. Future work could expand this investigation by evaluating a broader range of low Reynolds number airfoils, consisting of transient CFD simulations analyzing wing geometries and propeller slipstream on the aerodynamic performance. The findings of this investigation also provide an insight into the aerodynamic optimisation of future fixed-wing Martian UAVs intended for scientific exploration. Such vehicles could complement existing rover missions by surveying inaccessible terrain, transporting lightweight scientific payloads, and conducting large-scale atmospheric or geological observations. As interest in sustained aerial exploration of Mars continues to increase, optimising low-speed airfoil geometries will remain an important aspect of future extraterrestrial aircraft design. This paper's optimization serves as an approximation in the aerodynamic performance of the airfoil under varying conditions. Given that this paper does not account for the flow induced by the propeller, this is a realistic approximation that can be further expanded to Martian flight in the future.
+
+\section*{Author Contributions}
+\noindent Raghav Venkat Iyer: conceptualisation, methodology, software, formal analysis, investigation, visualisation, writing -- original draft, and writing -- review and editing.
+
+\section*{Acknowledgements}
+\noindent The author acknowledges the UIUC Airfoil Coordinates Database and BigFoil.com for providing airfoil coordinate data, and the developers of XFLR5 and SimScale for making their software freely accessible.
+
+\section*{Conflict of Interest Statement}
+\noindent The author declares no conflicts of interest.
+
+\section*{Funding Information}
+\noindent This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Ethics Statement}
+\noindent This study did not involve human participants, human data, or animals; ethical approval was therefore not required.
+
+\section*{Permission to Reproduce Materials from Other Sources}
+\noindent Figures~\ref{fig:ingenuity} and \ref{fig:mars} are NASA images, credited in their captions. Figures~\ref{fig:airfoilfamily}, \ref{fig:diag2} and \ref{fig:diag3} are reproduced from BigFoil.com, as credited in their captions. All other figures were created by the author.
+
+\section*{Data Availability Statement}
+\noindent The data supporting the findings of this study are openly available in the author's GitHub repository at \url{https://github.com/RaghavVenkatIyer/NASA_LS_Airfoil_Analysis---Research-Paper}\cite{ref28}. The repository contains the airfoil coordinate files used in XFLR5 (\texttt{airfoils/}), the exported XFLR5 polar data and their verification report (\texttt{data/}), all figures of this paper named by figure number (\texttt{figures/}), and the Python scripts used to verify the polar files and their missing points (\texttt{scripts/verify\_polars.py}), to generate Figures~\ref{fig:cl}--\ref{fig:optaoa} (\texttt{scripts/plot\_polars.py}), and to convert the coordinate files into STEP geometry for the SimScale simulations (\texttt{scripts/dat\_to\_step.py}).
+
+\clearpage
+\nobalance % column balancing applies to the main text only
+\begin{thebibliography}{99}
+\bibitem{ref1} R. J. McGhee, W. D. Beasley, and R. T. Whitcomb, ``NASA Low- and Medium-Speed Airfoil Development,'' NASA TM-78709, NASA Langley Research Center, Hampton, VA, March 1979. [Online]. Available: \url{https://ntrs.nasa.gov/citations/19800012809}
+\bibitem{ref2} SpaceX, ``SpaceX.'' [Online]. Available: \url{http://www.spacex.com}
+\bibitem{ref3} NASA Science, ``Ingenuity Mars Helicopter - NASA Science,'' April 8, 2024. [Online]. Available: \url{https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/}
+\bibitem{ref4} R. J. McGhee and W. D. Beasley, ``Low-Speed Aerodynamic Characteristics of a 17-Percent-Thick Medium-Speed Airfoil Designed for General Aviation Applications,'' NASA TP-1786, NASA Langley Research Center, Hampton, VA, December 1980. [Online]. Available: \url{https://ntrs.nasa.gov/citations/19830008019}
+\bibitem{ref5} ScienceDirect Topics, ``Airfoil Profiles - an Overview,'' accessed July 13, 2026. [Online]. Available: \url{https://www.sciencedirect.com/topics/physics-and-astronomy/airfoil-profiles}
+\bibitem{ref6} ScienceDirect Topics, ``Airfoil Profiles - an Overview.''
+\bibitem{ref7} J. G. Leishman, \textit{Airfoil Shapes}, January 1, 2023. [Online]. Available: \url{https://doi.org/10.15394/eaglepub.2022.1066.n21}
+\bibitem{ref8} NASA Glenn Research Center, ``Aerodynamic Forces,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/presar.html}
+\bibitem{ref9} NASA Glenn Research Center, ``Aerodynamic Forces.''
+\bibitem{ref10} NASA Glenn Research Center, ``Aerodynamic Forces.''
+\bibitem{ref11} Britannica, ``Fluid Mechanics: Definition, Equations, Types, \& Facts,'' accessed July 13, 2026. [Online]. Available: \url{https://www.britannica.com/science/Bernoullis-theorem}
+\bibitem{ref12} E. W. Weisstein, ``Navier-Stokes Equations,'' Wolfram Research, Inc., accessed July 13, 2026. [Online]. Available: \url{https://mathworld.wolfram.com/Navier-StokesEquations.html}
+\bibitem{ref13} NASA Glenn Research Center, ``Navier-Stokes Equations,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/airplane/nseqs.html}
+\bibitem{ref14} NASA Glenn Research Center, ``The Lift Equation,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/lifteq.html}
+\bibitem{ref15} NASA Glenn Research Center, ``The Drag Equation,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/drageq.html}
+\bibitem{ref16} NASA Glenn Research Center, ``Lift to Drag Ratio,'' accessed July 13, 2026. [Online]. Available: \url{https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio/}
+\bibitem{ref17} Flight Mechanics for Pilots, ``Pitching Moment,'' accessed July 13, 2026. [Online]. Available: \url{https://agodemar.github.io/FlightMechanics4Pilots/FlightMechanics4Pilots/mypages/pitching-moment/}
+\bibitem{ref18} NASA Glenn Research Center, ``Reynolds Number,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html}
+\bibitem{ref19} NASA Glenn Research Center, ``Reynolds Number,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html}
+\bibitem{ref20} NASA Glenn Research Center, ``Mach Number,'' accessed July 13, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/airplane/mach.html}
+\bibitem{ref21} BigFoil.com, ``LS(1)-0413 (GA(W)-2),'' accessed November 28, 2026. [Online]. Available: \url{https://www.bigfoil.com/8c1b5624-1c84-41c3-86b0-a58aa1816e33_info.php}
+\bibitem{ref22} BigFoil.com, ``LS(1)-0417 (GA(W)-1),'' accessed July 14, 2026. [Online]. Available: \url{https://www.bigfoil.com/877a3139-62ae-4b06-9751-f85c25638d33_info.php}
+\bibitem{ref23} BigFoil.com, ``LS(1)-0421,'' accessed July 14, 2026. [Online]. Available: \url{https://www.bigfoil.com/6c16eed0-b76a-4955-b21b-5e5fe724ed5f_info.php}
+\bibitem{ref24} MIT, ``Xfoil,'' accessed July 14, 2026. [Online]. Available: \url{https://web.mit.edu/drela/Public/web/xfoil/}
+\bibitem{ref25} SimScale, ``SimScale Documentation,'' accessed July 14, 2026. [Online]. Available: \url{https://www.SimScale.com/docs/}
+\bibitem{ref26} NASA, ``NASA TP\_2000\_209756,'' accessed July 13, 2026. [Online]. Available: \url{https://descanso.jpl.nasa.gov/propagation/mars/MarsPub_sec3.pdf}
+\bibitem{ref27} XFoil Docs, ``Home,'' accessed July 14, 2026. [Online]. Available: \url{https://v0xnihili.github.io/xfoil-docs/}
+\bibitem{ref28} R. V. Iyer, ``NASA\_LS\_Airfoil\_Analysis---Research-Paper,'' GitHub repository (Python code and data), July 14, 2026. [Online]. Available: \url{https://github.com/RaghavVenkatIyer/NASA_LS_Airfoil_Analysis---Research-Paper}
+\bibitem{ref29} NASA Glenn Research Center, ``Role of Mach Number in Compressible Flows,'' accessed July 23, 2026. [Online]. Available: \url{https://www.grc.nasa.gov/www/k-12/airplane/machrole.html}
+\bibitem{ref30} M. S. Selig, ``UIUC Airfoil Coordinates Database: NASA/Langley LS(1)-0413 (GA(W)-2) airfoil (ls413.dat),'' University of Illinois Urbana-Champaign, accessed November 28, 2026. [Online]. Available: \url{https://m-selig.ae.illinois.edu/ads/coord/ls413.dat}
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,27 @@
+XFLR5 polar verification
+========================================================================
+
+LS(1)-0413  (data/ls1-0413_polar.csv)
+  Geometry in file : NASA/LANGLEY LS(1)-0413 (GA(W)-2) AIRFOIL
+  Re = 100,000   Mach = 0.170   Ncrit = 9.0   xtrf (top, bottom) = ('1.000', '1.000')
+  Converged angles : 14 of 15
+  Missing angles   : 13 deg
+  Max CL/CD        : 49.99 at 5 deg
+
+LS(1)-0417  (data/ls1-0417_polar.csv)
+  Geometry in file : NASA/LANGLEY LS(1)-0417 (GA(W)-1) AIRFOIL
+  Re = 100,000   Mach = 0.170   Ncrit = 9.0   xtrf (top, bottom) = ('1.000', '1.000')
+  Converged angles : 15 of 15
+  Missing angles   : none
+  Max CL/CD        : 39.94 at 7 deg
+
+LS(1)-0421  (data/ls1-0421_polar.csv)
+  Geometry in file : NASA/LANGLEY LS(1)-0421 AIRFOIL
+  Re = 100,000   Mach = 0.170   Ncrit = 9.0   xtrf (top, bottom) = ('1.000', '1.000')
+  Converged angles : 13 of 15
+  Missing angles   : 1 deg, 6 deg
+  Max CL/CD        : 29.69 at 9 deg
+
+========================================================================
+PASS: all polars share identical Re, Mach, Ncrit and transition settings.
+Converged points: 42 of 45 planned.
