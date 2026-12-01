@@ -1,0 +1,2 @@
+# OpenFOAM run directories (meshes, fields, logs) are not tracked
+runs/

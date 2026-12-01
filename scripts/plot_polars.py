@@ -1,6 +1,6 @@
 """Generate the result graphs of the paper (Figures 7-13) from the XFLR5 polars.
 
-Angles at which XFoil did not converge are left as gaps in the curves; no
+Angles at which XFLR5 did not converge are left as gaps in the curves; no
 values are interpolated. Output files are named after their figure number in
 the paper (figures/fig07_cl_vs_alpha.png ... figures/fig13_optimum_alpha_vs_thickness.png).
 
