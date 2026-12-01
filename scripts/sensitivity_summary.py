@@ -7,8 +7,9 @@ LS(1)-0417 and the efficiency ranking.
 
   - One-at-a-time cases (sensitivity_polars.csv): maximum over the whole-degree
     angles, as in the baseline, except the 0.25-deg-step case (all angles).
-  - Re x Ncrit grid (re_ncrit_grid_polars.csv): 0.25 deg steps, maximum over
-    all angles.
+  - Re x Ncrit grid: re_ncrit_grid_polars.csv (0.25 deg steps, maximum over all
+    angles; the grid quoted in the paper) and re_ncrit_grid_1deg_polars.csv
+    (1 deg steps, maximum over the whole-degree angles).
 
 Usage (from the repository root):
     python scripts/sensitivity_summary.py
@@ -63,16 +64,22 @@ def main():
     print(f"\nOne-at-a-time cases: margin {min(margins):.1f}% to {max(margins):.1f}%; "
           f"ranking unchanged in all cases: {all_ok}")
 
-    print("\nRe x Ncrit grid (Mach 0.17, free transition, 0.25 deg steps)")
+    for fname, step in (("re_ncrit_grid_polars.csv", 0.25), ("re_ncrit_grid_1deg_polars.csv", 1)):
+        grid_summary(fname, step, expected)
+
+
+def grid_summary(fname, step, expected):
+    """Re x Ncrit grid: maximum CL/CD of each airfoil for every combination."""
+    print(f"\nRe x Ncrit grid (Mach 0.17, free transition, {step:g} deg steps; data/sensitivity/{fname})")
     print("-" * 100)
     grid = defaultdict(lambda: defaultdict(list))
-    with open(SENS_DIR / "re_ncrit_grid_polars.csv") as fh:
+    with open(SENS_DIR / fname) as fh:
         for r in csv.DictReader(fh):
             grid[(int(r["Re"]), float(r["Ncrit"]))][r["airfoil"]].append(
                 {"alpha": float(r["alpha"]), "cl": float(r["CL"]), "cd": float(r["CD"])})
     grid_ok, worst = True, None
     for (re_, ncrit), by_foil in grid.items():
-        peaks = {f: peak(by_foil[f], whole_degrees=False) for f in FOILS}
+        peaks = {f: peak(by_foil[f], whole_degrees=step == 1) for f in FOILS}
         text, margin, ranking = line(f"Re {re_:,} Ncrit {ncrit:g}", peaks)
         print(text)
         grid_ok &= ranking == expected

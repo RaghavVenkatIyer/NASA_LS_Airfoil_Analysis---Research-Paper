@@ -59,7 +59,7 @@ Under the simulated Martian conditions, LS(1)-0413 has the highest peak aerodyna
 ├── nasa_ls_airfoil_analysis.zip    Snapshot of all folders below, for single download
 │
 ├── paper/
-│   ├── manuscript.pdf               Current manuscript
+│   ├── manuscript.pdf               Current manuscript (revisions highlighted in yellow)
 │   └── manuscript.tex               LaTeX source (compiles from paper/, figures in ../figures/)
 │
 ├── airfoils/                        Coordinate files (Selig .dat format) imported into XFLR5
@@ -77,7 +77,8 @@ Under the simulated Martian conditions, LS(1)-0413 has the highest peak aerodyna
 │   ├── polar_verification_report.txt  Output of scripts/verify_polars.py
 │   └── sensitivity/                 XFLR5 sensitivity polars (paper Section 6, Table 4)
 │       ├── sensitivity_polars.csv   One setting changed at a time from the baseline (13 cases)
-│       ├── re_ncrit_grid_polars.csv All 20 combinations of Re and Ncrit, 0.25° steps
+│       ├── re_ncrit_grid_polars.csv All 20 combinations of Re and Ncrit, 0.25° steps (quoted in the paper)
+│       ├── re_ncrit_grid_1deg_polars.csv  The same 20 combinations, 1° steps
 │       └── sensitivity_report.txt   Output of scripts/sensitivity_summary.py
 │
 ├── figures/                         Every figure of the paper, named by figure number
@@ -98,7 +99,8 @@ Under the simulated Martian conditions, LS(1)-0413 has the highest peak aerodyna
 │   ├── run_urans.sh                 Runs the time-accurate case in parallel
 │   ├── post.py                      Lift/drag summary, mesh plot and the velocity figures
 │   ├── cfd_results.csv              CFD and XFLR5 coefficients, including the mesh-independence runs
-│   └── convergence/                 CD, CL and Cm history of every CFD run (per iteration or time step)
+│   ├── convergence/                 CD, CL and Cm history of every CFD run (per iteration or time step)
+│   └── figures/                     Mesh plot and close-up velocity views of Figures 14–16 (supplementary)
 │
 └── supplementary/
     └── wind_tunnel_visualiser.html  Interactive airfoil wind-tunnel visualiser
@@ -190,6 +192,8 @@ python3 post.py summary runs/ls1-0413_a5_sst_medium runs/ls1-0417_a7_sst_urans
 python3 post.py simscale fig14.png runs/ls1-0413_a5_sst_medium --vmax 48
 ```
 
+`cfd/figures/` holds supplementary views: the C-mesh around LS(1)-0413, and close-ups of the velocity field of Figures 14–16 on the same colour scale.
+
 The C<sub>D</sub>, C<sub>L</sub> and C<sub>m</sub> history of every run is in `cfd/convergence/`:
 - **Steady runs:** one row per iteration. The first 500 iterations are first order, the rest second order.
 - **Time-accurate runs:** every fifth time step.
@@ -210,10 +214,15 @@ The baseline is the paper's Table 1 polar setting. Each case in `data/sensitivit
 | Panelling | Coordinate file re-panelled with 160 and 280 panels |
 | Angle step | 0.25° instead of 1° |
 
-`data/sensitivity/re_ncrit_grid_polars.csv` varies Re and N<sub>crit</sub> together:
+`data/sensitivity/re_ncrit_grid_polars.csv` varies Re and N<sub>crit</sub> together. These are the results quoted in the paper:
 - **Combinations:** Re = 50,000, 75,000, 100,000, 150,000 and 200,000, each with N<sub>crit</sub> = 5, 7, 9 and 11.
 - **Fixed settings:** Mach 0.17, free transition.
 - **Sweep:** 0° to 14° in 0.25° steps.
+
+`data/sensitivity/re_ncrit_grid_1deg_polars.csv` repeats the same 20 combinations in 1° steps:
+- The ranking is again unchanged in every combination.
+- The smallest margin is 6.5%, at Re = 75,000, N<sub>crit</sub> = 11. On the 0.25° grid the same case gives 22%.
+- The difference arises because the sharp LS(1)-0413 peak can fall between whole degrees.
 
 Each polar is a sequential sweep from 0° upwards. Only converged points are listed.
 
@@ -264,6 +273,12 @@ python scripts/sensitivity_summary.py   # reproduces Table 4 (sensitivity study)
 - **CFD of the LS(1) airfoils (Figures 14–16):** redone in OpenFOAM at the paper's conditions and at each airfoil's best angle. The earlier SimScale runs could not serve as a quantitative check: the STEP geometry was in millimetres (a 1 mm chord) and the default air viscosity was used, so the Reynolds number was about 2,600. The new runs include a mesh-independence study and a lift/drag comparison with XFLR5 (paper Table 3).
 - **Sensitivity analysis (paper Section 6, Table 4):** added. It shows how the maximum C<sub>L</sub>/C<sub>D</sub> and the airfoil ranking respond to the Reynolds number, transition criterion, Mach number, panelling and angle increment. The polars are in `data/sensitivity/` and the summary script is `scripts/sensitivity_summary.py`.
 - **CFD convergence histories:** added to `cfd/convergence/`.
+- **Stability discussion:** the pitching-moment results are now described as properties of the airfoil sections. The paper no longer concludes that any UAV configuration would be more stable without a whole-aircraft analysis.
+- **Literature review and contribution:** the introduction now discusses earlier aerodynamic studies for Martian flight and states what this comparison adds. These cover the ARES Mars airplane, Mars Wind Tunnel airfoil experiments, and airfoil optimisation for Martian rotors.
+- **Highlighting:**
+  - In `paper/manuscript.pdf`, all text added or changed in this revision is highlighted in yellow, and replaced figures are framed in yellow.
+  - Tables and references are not highlighted.
+  - For a clean copy, change `\highlightchangestrue` to `\highlightchangesfalse` near the top of `paper/manuscript.tex`.
 
 ---
 
