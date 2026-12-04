@@ -59,7 +59,7 @@ Under the simulated Martian conditions, LS(1)-0413 has the highest peak aerodyna
 ├── nasa_ls_airfoil_analysis.zip    Snapshot of all folders below, for single download
 │
 ├── paper/
-│   ├── manuscript.pdf               Current manuscript (revisions highlighted in yellow)
+│   ├── manuscript.pdf               Current manuscript
 │   └── manuscript.tex               LaTeX source (compiles from paper/, figures in ../figures/)
 │
 ├── airfoils/                        Coordinate files (Selig .dat format) imported into XFLR5
@@ -274,11 +274,11 @@ python scripts/sensitivity_summary.py   # reproduces Table 4 (sensitivity study)
 - **Sensitivity analysis (paper Section 6, Table 4):** added. It shows how the maximum C<sub>L</sub>/C<sub>D</sub> and the airfoil ranking respond to the Reynolds number, transition criterion, Mach number, panelling and angle increment. The polars are in `data/sensitivity/` and the summary script is `scripts/sensitivity_summary.py`.
 - **CFD convergence histories:** added to `cfd/convergence/`.
 - **Stability discussion:** the pitching-moment results are now described as properties of the airfoil sections. The paper no longer concludes that any UAV configuration would be more stable without a whole-aircraft analysis.
-- **Literature review and contribution:** the introduction now discusses earlier aerodynamic studies for Martian flight and states what this comparison adds. These cover the ARES Mars airplane, Mars Wind Tunnel airfoil experiments, and airfoil optimisation for Martian rotors.
-- **Highlighting:**
-  - In `paper/manuscript.pdf`, all text added or changed in this revision is highlighted in yellow, and replaced figures are framed in yellow.
-  - Tables and references are not highlighted.
-  - For a clean copy, change `\highlightchangestrue` to `\highlightchangesfalse` near the top of `paper/manuscript.tex`.
+- **Literature review and contribution:** the introduction now discusses earlier aerodynamic studies for Martian flight and states what this comparison adds. These cover the ARES Mars airplane and Mars Wind Tunnel airfoil experiments.
+- **Final formatting:**
+  - Each source now appears once in the reference list (30 references).
+  - Figures are placed beside the text that discusses them.
+  - The paper is now 15 pages.
 
 ---
 
